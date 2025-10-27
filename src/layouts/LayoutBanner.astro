@@ -1,0 +1,54 @@
+---
+import { Image } from 'astro:assets';
+import BaseHead from '../components/global/BaseHead.astro';
+import { Navigation } from '../components/global/Navigation.tsx';
+import chatImg from '../assets/images/logos/navix-chat.png';
+import { Footer } from '../components/global/footer.tsx';
+import { Banner } from '../components/global/rdbbanner.tsx';
+---
+
+<html
+  lang='en'
+  class='scroll-smooth selection:bg-navixgold selection:text-white overflow-x-hidden font-nunito-sans'
+>
+  <head>
+    <BaseHead
+      title={Astro.props.title}
+      description={Astro.props.description}
+      canonical={Astro.props.canonical}
+      openGraph={Astro.props.openGraph}
+    />
+  </head>
+
+  <body class='overflow-x-hidden'>
+    <!-- Meta Pixel NoScript Code -->
+    <noscript
+      ><img
+        height='1'
+        width='1'
+        style='display:none'
+        src='https://www.facebook.com/tr?id=596558815907509&ev=PageView&noscript=1'
+      /></noscript
+    >
+    <!-- End Meta Pixel NoScript Code -->
+
+    <Banner client:load />
+    <Navigation client:load />
+    <slot />
+    <Footer client:load />
+
+    <!-- Chat Bubble -->
+    <div class='fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-50'>
+      <a
+        href='mailto:connect@navixhealth.com?subject=I%20am%20interested%20in%20learning%20more%20about%20NavixAI&body=Hello%2C%0A%0AI%20would%20like%20to%20learn%20more%20about%20NavixAI.%0A%0AThank%20you!'
+        rel='noopener noreferrer'
+      >
+        <Image
+          src={chatImg}
+          alt='NavixAI Chat Button'
+          class='w-16 h-auto lg:w-20 hover:scale-105 transition-transform duration-300 ease-in-out drop-shadow-lg'
+        />
+      </a>
+    </div>
+  </body>
+</html>

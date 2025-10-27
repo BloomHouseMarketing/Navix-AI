@@ -1,0 +1,48 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+.article-prose {
+  @apply prose prose-base;
+}
+
+.article-prose h2 {
+  @apply text-2xl font-bold tracking-tight text-black;
+}
+
+.article-prose h3 {
+  @apply text-xl font-semibold text-navixdarkblue;
+}
+
+.article-prose p {
+  @apply text-base text-neutral-600;
+}
+
+.article-prose ul,
+.article-prose ol {
+  @apply list-disc list-inside;
+}
+
+.article-prose li {
+  @apply mb-2;
+}
+
+.article-prose blockquote {
+  @apply border-l-4 border-navixgold pl-4 italic text-neutral-600;
+}
+
+.article-prose img {
+  @apply rounded-2xl object-cover w-full h-auto;
+}
+
+.article-prose a {
+  @apply text-navixgold no-underline hover:underline;
+}
+
+.article-prose pre {
+  @apply bg-gray-100 p-4 rounded-md overflow-auto;
+}
+
+.article-prose code {
+  @apply bg-gray-200 px-1 rounded;
+}
